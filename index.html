@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Week Scheduler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="app-title">Work Week Scheduler</h1>
+      <p class="header-date" id="headerDate"></p>
+    </div>
+    <nav class="header-actions" aria-label="App actions">
+      <button class="btn btn-secondary" id="btnResetWeek">Reset Week</button>
+      <button class="btn btn-secondary" id="btnExport">Export JSON</button>
+      <button class="btn btn-secondary" id="btnImport">Import JSON</button>
+      <!-- Hidden file input for import -->
+      <input type="file" id="importFileInput" accept=".json" aria-label="Import JSON file" />
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="week-grid" id="weekGrid" aria-label="Week schedule">
+    <!-- Day cards are injected here by app.js -->
+  </main>
+
+  <!-- ===== TEMPLATE: Day Card (cloned by JS, never shown directly) ===== -->
+  <template id="dayCardTemplate">
+    <article class="day-card" data-date="">
+      <!-- Card header -->
+      <header class="card-header">
+        <div class="card-title-group">
+          <h2 class="card-day-name"></h2>
+          <span class="card-date"></span>
+        </div>
+        <button class="btn btn-edit card-edit-btn" aria-label="Edit day">Edit</button>
+      </header>
+
+      <!-- VIEW MODE -->
+      <div class="card-view">
+        <div class="shift-summary" data-shift="am">
+          <span class="shift-label">AM</span>
+          <span class="shift-text"></span>
+        </div>
+        <div class="shift-summary" data-shift="pm">
+          <span class="shift-label">PM</span>
+          <span class="shift-text"></span>
+        </div>
+      </div>
+
+      <!-- EDIT MODE (hidden by default) -->
+      <div class="card-edit hidden" aria-label="Edit shift details">
+
+        <!-- AM Shift -->
+        <fieldset class="shift-fieldset" data-shift="am">
+          <legend class="shift-legend">AM Shift</legend>
+
+          <label class="toggle-label">
+            <input type="checkbox" class="shift-enabled" data-shift="am" />
+            <span>Enabled</span>
+          </label>
+
+          <div class="shift-inputs">
+            <div class="form-row">
+              <label>
+                Start
+                <select class="shift-start" data-shift="am" aria-label="AM start time"></select>
+              </label>
+              <label>
+                End
+                <select class="shift-end" data-shift="am" aria-label="AM end time"></select>
+              </label>
+            </div>
+
+            <div class="form-row description-row">
+              <label class="desc-label">
+                Description
+                <input type="text" class="shift-desc" data-shift="am" maxlength="60" aria-label="AM shift description" placeholder="e.g. Produce" />
+              </label>
+              <div class="quick-picks" aria-label="Quick picks for AM description">
+                <button type="button" class="btn btn-pick" data-desc="Produce">Produce</button>
+                <button type="button" class="btn btn-pick" data-desc="Cardboard">Cardboard</button>
+                <button type="button" class="btn btn-pick" data-desc="Front End">Front End</button>
+                <button type="button" class="btn btn-pick" data-desc="Register">Register</button>
+                <button type="button" class="btn btn-pick" data-desc="Closing">Closing</button>
+                <button type="button" class="btn btn-pick" data-desc="Off">Off</button>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- PM Shift -->
+        <fieldset class="shift-fieldset" data-shift="pm">
+          <legend class="shift-legend">PM Shift</legend>
+
+          <label class="toggle-label">
+            <input type="checkbox" class="shift-enabled" data-shift="pm" />
+            <span>Enabled</span>
+          </label>
+
+          <div class="shift-inputs">
+            <div class="form-row">
+              <label>
+                Start
+                <select class="shift-start" data-shift="pm" aria-label="PM start time"></select>
+              </label>
+              <label>
+                End
+                <select class="shift-end" data-shift="pm" aria-label="PM end time"></select>
+              </label>
+            </div>
+
+            <div class="form-row description-row">
+              <label class="desc-label">
+                Description
+                <input type="text" class="shift-desc" data-shift="pm" maxlength="60" aria-label="PM shift description" placeholder="e.g. Cardboard" />
+              </label>
+              <div class="quick-picks" aria-label="Quick picks for PM description">
+                <button type="button" class="btn btn-pick" data-desc="Produce">Produce</button>
+                <button type="button" class="btn btn-pick" data-desc="Cardboard">Cardboard</button>
+                <button type="button" class="btn btn-pick" data-desc="Front End">Front End</button>
+                <button type="button" class="btn btn-pick" data-desc="Register">Register</button>
+                <button type="button" class="btn btn-pick" data-desc="Closing">Closing</button>
+                <button type="button" class="btn btn-pick" data-desc="Off">Off</button>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Save / Cancel -->
+        <div class="edit-actions">
+          <button class="btn btn-save card-save-btn">Save</button>
+          <button class="btn btn-cancel card-cancel-btn">Cancel</button>
+        </div>
+
+        <!-- Validation message -->
+        <p class="edit-error hidden" role="alert"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
