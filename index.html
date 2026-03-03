@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work Week Scheduler</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Work Week Scheduler</h1>
+        <p id="todayDisplay" class="today-display" aria-live="polite"></p>
+      </div>
+    </header>
+
+    <main>
+      <section id="weekGrid" class="week-grid" aria-label="7 day work schedule"></section>
+    </main>
+
+    <template id="dayCardTemplate">
+      <article class="day-card" data-day-index="">
+        <div class="day-card-head">
+          <div>
+            <p class="day-date"></p>
+          </div>
+          <button type="button" class="btn btn-small edit-btn">Edit</button>
+        </div>
+
+        <div class="view-mode">
+          <p class="shift-summary time-summary"></p>
+          <p class="day-message"></p>
+        </div>
+
+        <form class="edit-mode" hidden novalidate>
+          <div class="simple-edit-controls">
+            <label>
+              Start Time
+              <select class="start-time-select" aria-label="Select start time"></select>
+            </label>
+
+            <label>
+              Start AM/PM
+              <select class="start-period-select" aria-label="Select start AM or PM">
+                <option value="">Select</option>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+            </label>
+
+            <label>
+              End Time
+              <select class="end-time-select" aria-label="Select end time"></select>
+            </label>
+
+            <label>
+              End AM/PM
+              <select class="end-period-select" aria-label="Select end AM or PM">
+                <option value="">Select</option>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+            </label>
+
+            <label>
+              Description
+              <input type="text" class="desc-input" maxlength="80" placeholder="Ex: Produce, Register, Front End" />
+            </label>
+          </div>
+
+          <p class="error-message" aria-live="polite"></p>
+          <div class="edit-actions">
+            <button type="submit" class="btn btn-primary btn-small">Save</button>
+            <button type="button" class="btn btn-small cancel-btn">Cancel</button>
+          </div>
+        </form>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
